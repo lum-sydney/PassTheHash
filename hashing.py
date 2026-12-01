@@ -2,8 +2,11 @@ import secrets
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerifyMismatchError
 
+#default byte length for salt
 MIN_SALT_BYTES = 16
-_default_hasher = PasswordHasher() #PasswordHasher.hash() already generates its own salt when we dont generate_salt, we can use function for custom salt
+
+#PasswordHasher.hash() already generates its own salt when we dont generate_salt, we can use our function for custom salt
+_default_hasher = PasswordHasher() 
 
 #Generates a salt of custom length in bytes, default is 16 bytes
 def generate_salt(length: int = MIN_SALT_BYTES) -> bytes:
@@ -13,6 +16,7 @@ def generate_salt(length: int = MIN_SALT_BYTES) -> bytes:
     #Asks the OS for random 'length' number of bytes
     return secrets.token_bytes(length)
 
+#hashes the entered password 
 def hash_password(password: str, salt: bytes | None = None, hasher: PasswordHasher | None = None) -> str:
     #raise error when password is empty
     if not password:
