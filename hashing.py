@@ -24,7 +24,7 @@ def generate_salt(length: int = MIN_SALT_BYTES) -> bytes:
 # Function hashes the password
 #Params: password is passed as a string, salt passed as bytes, chooose a hasher? SHould retun string
 #Can enter an optional custom byte as salt. use None to use the default salt genrater by argon2
-def hash_password(password: str, salt: bytes | None = None, hasher: PasswordHasher | None = None,) -> str:
+def hash_password(password: str, salt: bytes | None = None, hasher: PasswordHasher | None = None) -> str:
     #raise error when password is empty
     if not password:
         raise ValueError("Password cannot be empty.")

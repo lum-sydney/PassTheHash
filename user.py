@@ -66,3 +66,25 @@ def create_user(username: str, password: str, storage_path: Path, hasher: Passwo
 
     #returns the record of the new user
     return record
+
+
+def delete_user(username: str, storage_path: Path) -> bool:
+    clean_username = username.strip()
+    if not clean_username:
+        raise ValueError("Username cannot be empty.")
+
+    users = load_users(storage_path)
+    if clean_username not in users:
+        return False
+
+    del users[clean_username]
+    save_users(storage_path, users)
+    return True
+
+
+def clear_users(storage_path: Path, remove_file: bool = False) -> None:
+    if remove_file:
+        storage_path.unlink(missing_ok=True)
+        return
+
+    save_users(storage_path, {})
