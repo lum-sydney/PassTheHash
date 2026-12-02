@@ -1,0 +1,5 @@
+#ignoring all json files in data
+data/*.json
+
+.venv/
+__pycache__/
