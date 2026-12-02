@@ -2,12 +2,37 @@ import getpass
 from pathlib import Path
 from hashing import needs_rehash, verify_password
 from user import create_user, load_users, delete_user, clear_users
-
+from password_strength import check_password_strength
+from password_generator import generate_password
 
 
 def prompt_create_user(store_path: Path) -> None:
     username = input("New username: ").strip()
-    password = input("New password: ")
+
+    while True:
+        choice = input("Generate a password? (yes/no): ").strip().lower()
+
+        if choice == "yes":
+            password = generate_password()
+            print(f"Generated password: {password}")
+            print("Make sure to save your password.")
+        elif choice == "no":
+            password = input("New password: ")
+        else:
+            print("Please enter yes or no.")
+            continue
+
+        errors = check_password_strength(password)
+
+        if not errors:
+            break
+
+        print("Error: Password is too weak.")
+        for error in errors:
+            print(f"- {error}")
+
+        print("Please try again.\n")
+
     try:
         record = create_user(
             username=username,
