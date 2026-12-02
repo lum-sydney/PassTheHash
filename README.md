@@ -38,6 +38,40 @@ python demo_cli.py
 
 The main CLI hides manually entered passwords, while the demo CLI displays them for educational purposes. Only use test credentials when running the demo version.
 
+## Docker Installation
+
+Using Terminal, navigate to the PassTheHash folder.
+It should show as:
+
+<yourcomputername> passthehash %
+
+To see if you have a docker image already created:
+
+```bash
+docker ps -a
+```
+
+If no image is created, build the passthehash docker image:
+
+```bash
+docker build -t passthehash .
+```
+
+To run the unit tests inside the container
+Confirm that argon2-cffi and all modules work inside the built image:
+
+```bash
+docker run --rm passthehash python -m unittest test_passthehash.py
+```
+
+To launch the interactive container:
+Remove any old stopped container with the same name if needed, then start passthehash interactively without --rm so it remains visible in docker ps -a:
+
+```bash
+docker rm -f passthehash 2>/dev/null || true
+docker run -it --name passthehash passthehash
+```
+
 ## Password Requirements
 
 When creating an account, passwords must contain:
